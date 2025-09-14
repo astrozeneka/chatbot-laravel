@@ -17,16 +17,12 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->unsignedBigInteger('conversation_id');
-            $table->unsignedBigInteger('sender_id');
             $table->text('content')->nullable();
-            $table->enum('type', ['text', 'image', 'file'])->default('text');
-            $table->enum('status', ['sent', 'delivered', 'read'])->default('sent');
+            $table->text('summary')->nullable();
+            $table->enum('sender_type', ['user', 'bot', 'bot-reasoning', 'system'])->default('user');
 
             $table->foreign('conversation_id')
                   ->references('id')->on('conversations')
-                  ->onDelete('cascade');
-            $table->foreign('sender_id')
-                  ->references('id')->on('users')
                   ->onDelete('cascade');
             
             $table->index(['conversation_id', 'created_at']);
